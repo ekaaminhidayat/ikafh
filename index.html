@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#020617" name="theme-color"/>
+  <title>
+   | IKA FH UNMA
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root{
+    --blue:#38bdf8;
+    --gold:#facc15;
+    --dark:#020617;
+    --bg:#0f172a;
+    --card:#172554;
+    --white:#fff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:white;
+    overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 6%;
+    background:rgba(2,6,23,.96);
+    border-bottom:1px solid #1e3a5f;
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:21px;
+    font-weight:800;
+    color:var(--blue);
+}
+
+.logo span{color:var(--gold)}
+
+.nav-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:17px;
+    justify-content:center;
+}
+
+.nav-links a{
+    font-size:12px;
+    transition:.3s;
+}
+
+.nav-links a:hover{color:var(--blue)}
+
+/* HERO SLIDER */
+
+.hero{
+    position:relative;
+    height:85vh;
+    min-height:500px;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    background-position:center;
+    background-size:cover;
+    opacity:0;
+    transform:scale(1.05);
+    transition:opacity 1.5s,transform 5s;
+}
+
+.slide.active{
+    opacity:1;
+    transform:scale(1);
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,rgba(2,6,23,.88),rgba(2,6,23,.3));
+    display:flex;
+    align-items:center;
+    padding:8%;
+}
+
+.hero-content{
+    max-width:750px;
+    animation:fadeUp 1.5s;
+}
+
+.hero-content .tag{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.hero h1{
+    font-size:clamp(35px,6vw,68px);
+    line-height:1.2;
+    margin:20px 0;
+}
+
+.hero h1 span{color:var(--blue)}
+
+.hero p{
+    color:#dbeafe;
+    font-size:16px;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:13px 24px;
+    border-radius:30px;
+    background:var(--blue);
+    color:#020617;
+    font-weight:700;
+    font-size:13px;
+    transition:.3s;
+}
+
+.btn:hover{transform:translateY(-4px)}
+
+.btn-outline{
+    border:1px solid var(--gold);
+    color:var(--gold);
+    background:transparent;
+}
+
+/* GENERAL SECTION */
+
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title h2{
+    color:var(--blue);
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.section-title .line{
+    width:75px;
+    height:4px;
+    background:var(--gold);
+    margin:15px auto;
+    border-radius:5px;
+}
+
+/* BIODATA */
+
+.bio-container{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.bio-photo{
+    text-align:center;
+}
+
+.bio-photo img{
+    width:100%;
+    max-width:280px;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    border-radius:20px;
+    border:3px solid var(--blue);
+    box-shadow:0 0 30px #38bdf833;
+}
+
+.bio-photo h3{
+    color:var(--gold);
+    margin-top:15px;
+}
+
+.bio-content{
+    background:#020617;
+    border:1px solid #1e3a5f;
+    padding:30px;
+    border-radius:18px;
+}
+
+.bio-content h3{
+    color:var(--blue);
+    margin-bottom:20px;
+}
+
+.bio-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.bio-table td{
+    padding:11px 5px;
+    border-bottom:1px solid #1e293b;
+    font-size:14px;
+    vertical-align:top;
+}
+
+.bio-table td:first-child{
+    color:var(--gold);
+    width:130px;
+}
+
+/* STORY */
+
+.story{
+    background:linear-gradient(145deg,#172554,#020617);
+    padding:35px;
+    border-radius:20px;
+    line-height:2;
+    border-left:4px solid var(--gold);
+    color:#dbeafe;
+}
+
+/* ORGANISASI */
+
+#organisasi{
+    background:#080f20;
+}
+
+.draft{
+    display:inline-block;
+    padding:8px 20px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    border-radius:30px;
+    font-size:12px;
+    margin-top:12px;
+    letter-spacing:2px;
+}
+
+.org-heading{
+    text-align:center;
+    color:var(--gold);
+    margin:35px 0 22px;
+    font-size:19px;
+}
+
+.org-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.org-card{
+    background:linear-gradient(145deg,#172554,#020617);
+    border:1px solid #29436a;
+    border-radius:17px;
+    padding:25px;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.org-card:before{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    background:#38bdf811;
+    border-radius:50%;
+    right:-30px;
+    top:-30px;
+}
+
+.org-card:hover{
+    transform:translateY(-7px);
+    border-color:var(--blue);
+    box-shadow:0 10px 30px #0284c733;
+}
+
+.org-number{
+    color:var(--gold);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.org-card h3{
+    color:var(--blue);
+    font-size:16px;
+    margin:12px 0 18px;
+    line-height:1.6;
+}
+
+.org-card p{
+    font-size:13px;
+    line-height:1.9;
+    color:#cbd5e1;
+    margin-bottom:10px;
+}
+
+.org-card strong{
+    color:var(--gold);
+    font-weight:600;
+}
+
+.org-card hr{
+    border:0;
+    border-top:1px solid #334155;
+    margin:15px 0;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.gallery-item{
+    overflow:hidden;
+    border-radius:15px;
+    border:1px solid #334155;
+    background:#020617;
+}
+
+.gallery img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+    transition:.5s;
+    cursor:pointer;
+}
+
+.gallery img:hover{
+    transform:scale(1.08);
+}
+
+.gallery-caption{
+    padding:12px;
+    font-size:13px;
+    color:#cbd5e1;
+}
+
+/* IMAGE MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:2000;
+    inset:0;
+    background:#000e;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.modal img{
+    max-width:95%;
+    max-height:85vh;
+    object-fit:contain;
+    border:2px solid var(--blue);
+    border-radius:12px;
+}
+
+.modal.show{display:flex}
+
+.modal-close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:35px;
+    cursor:pointer;
+    color:white;
+}
+
+/* MUSIC */
+
+.music-btn{
+    position:fixed;
+    right:20px;
+    bottom:25px;
+    z-index:1500;
+    background:linear-gradient(135deg,#38bdf8,#facc15);
+    color:#020617;
+    border:0;
+    padding:14px 19px;
+    border-radius:50px;
+    font-weight:700;
+    font-size:12px;
+    cursor:pointer;
+    box-shadow:0 5px 25px #0008;
+}
+
+.music-btn:hover{
+    transform:scale(1.06);
+}
+
+/* FOOTER */
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:45px 20px;
+    border-top:1px solid #1e3a5f;
+}
+
+footer h2{
+    color:var(--blue);
+    margin-bottom:10px;
+}
+
+footer p{
+    font-size:12px;
+    color:#94a3b8;
+    line-height:2;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(35px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:1s;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    nav{
+        flex-direction:column;
+        gap:12px;
+        padding:13px 4%;
+    }
+
+    .nav-links{
+        gap:12px;
+    }
+
+    .nav-links a{
+        font-size:11px;
+    }
+
+    .hero{
+        height:75vh;
+        min-height:480px;
+    }
+
+    .hero-overlay{
+        background:linear-gradient(90deg,#020617dd,#02061766);
+        padding:7%;
+    }
+
+    .hero-content{
+        text-align:center;
+        margin:auto;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    section{
+        padding:60px 5%;
+    }
+
+    .bio-container{
+        grid-template-columns:1fr;
+    }
+
+    .bio-photo img{
+        max-width:230px;
+    }
+
+    .bio-content{
+        padding:20px;
+    }
+
+    .bio-table td{
+        font-size:12px;
+    }
+
+    .bio-table td:first-child{
+        width:110px;
+    }
+
+    .story{
+        padding:23px;
+        font-size:13px;
+    }
+
+    .org-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+        font-size:25px;
+    }
+
+    .gallery img{
+        height:200px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        scroll-behavior:auto!important;
+        animation:none!important;
+        transition:none!important;
+    }
+}
+
+
+/* FOTO PENGURUS — tambahan tanpa mengubah desain utama */
+.member{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    min-height:94px;
+    margin:12px 0;
+    position:relative;
+    z-index:1;
+}
+
+.member-photo{
+    width:76px;
+    height:88px;
+    flex:0 0 76px;
+    overflow:hidden;
+    border-radius:12px;
+    border:2px solid var(--blue);
+    background:#020617;
+    box-shadow:0 0 18px #38bdf822;
+}
+
+.member-photo img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center top;
+    transition:transform .4s ease;
+}
+
+.member:hover .member-photo img{
+    transform:scale(1.07);
+}
+
+.member-name{
+    color:var(--white);
+    font-size:12px;
+    font-weight:700;
+    line-height:1.65;
+    overflow-wrap:anywhere;
+}
+
+.member-position{
+    color:var(--gold);
+    font-size:11px;
+    font-weight:600;
+    line-height:1.6;
+    margin-top:4px;
+    letter-spacing:.3px;
+}
+
+.member-divider{
+    border:0;
+    border-top:1px solid #334155;
+    margin:13px 0;
+}
+
+.member-group{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+@media(max-width:800px){
+    .member{
+        gap:13px;
+        min-height:84px;
+    }
+    .member-photo{
+        width:68px;
+        height:80px;
+        flex-basis:68px;
+    }
+    .member-name{font-size:11px}
+    .member-position{font-size:10px}
+}
+.footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #25D366;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 20px;
+    border: 1px solid rgba(37,211,102,0.4);
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+.footer-contact a:hover {
+    background: #25D366;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.footer-contact .fa-whatsapp {
+    font-size: 22px;
+}
+  </style>
+ </head>
+ <body>
+  <!-- NAVBAR -->
+  <nav>
+   <div class="logo">
+    IKA
+    <span>
+     FH UNMA 2026-2030
+    </span>
+   </div>
+   <div class="nav-links">
+    <a href="#home">
+     Home
+    </a>
+    <a href="#bio">
+     Biodata
+    </a>
+    <a href="#cerita">
+     Profil
+    </a>
+    <a href="#organisasi">
+     Organisasi
+    </a>
+    <a href="#galeri">
+     Galeri
+    </a>
+   </div>
+  </nav>
+  <!-- HERO -->
+  <header class="hero" id="home">
+   <div class="slide active" style="background-image:url('SAMPUL.jpeg')">
+   </div>
+   <div class="slide" style="background-image:url('SAMPUL2.jpeg')">
+   </div>
+   <div class="slide" style="background-image:url('SAMPUL3.jpeg')">
+   </div>
+   <div class="hero-overlay">
+    <div class="hero-content">
+     <div class="tag">
+      PERSONAL PORTFOLIO
+     </div>
+     <h1>
+      IKA FH
+      <span>
+       UNMA
+      </span>
+     </h1>
+     <p>
+      FIAT &bull; JUSTITIA &bull; RUAT &bull; CAELUM
+      <br/>
+      Bersatu dalam persaudaraan, teguh dalam keadilan,
+    berdaya dalam pemikiran, dan nyata dalam pengabdian.
+     </p>
+     <div class="hero-buttons">
+      <a class="btn" href="#bio">
+       LIHAT PROFIL
+      </a>
+      <a class="btn btn-outline" href="#organisasi">
+       STRUKTUR IKA FH UNMA
+      </a>
+     </div>
+    </div>
+   </div>
+  </header>
+  <!-- PROFIL ORGANISASI -->
+  <section id="bio">
+   <div class="section-title">
+    <h2>
+     PROFIL ORGANISASI
+    </h2>
+    <div class="line">
+    </div>
+    <p>
+     Ikatan Alumni Fakultas Hukum Universitas Majalengka
+    </p>
+   </div>
+   <div class="bio-container reveal">
+    <div class="bio-photo">
+     <img alt="Logo IKA FH UNMA" src="SAMPUL3.jpeg"/>
+     <h3>
+      IKA FH UNMA
+     </h3>
+     <p style="color:#94a3b8;font-size:13px">
+      IKATAN ALUMNI FAKULTAS HUKUM
+      <br/>
+      UNIVERSITAS MAJALENGKA
+     </p>
+    </div>
+    <div class="bio-content">
+     <h3>
+      BERSATU DALAM PERSAUDARAAN, BERKARYA UNTUK KEADILAN
+     </h3>
+     <p>
+      Ikatan Alumni Fakultas Hukum Universitas Majalengka
+                (IKA FH UNMA) merupakan wadah silaturahmi,
+                komunikasi, kolaborasi, dan pengabdian bagi seluruh
+                alumni Fakultas Hukum Universitas Majalengka.
+     </p>
+     <p>
+      Berlandaskan nilai integritas, solidaritas,
+                intelektualitas, dan supremasi hukum, IKA FH UNMA
+                berkomitmen mempererat hubungan antaralumni,
+                mengembangkan potensi sumber daya manusia,
+                serta memberikan kontribusi nyata bagi almamater,
+                masyarakat, bangsa, dan negara.
+     </p>
+     <p>
+      <strong>
+       FIAT &bull; JUSTITIA &bull; RUAT &bull; CAELUM
+      </strong>
+      <br/>
+      Bersatu dalam persaudaraan, teguh dalam keadilan,
+                berdaya dalam pemikiran, dan nyata dalam pengabdian.
+     </p>
+    </div>
+   </div>
+  </section>
+  <div class="bio-content">
+   <h3>
+    Identitas Organisasi
+   </h3>
+   <table class="bio-table">
+    <tr>
+     <td>
+      Nama Organisasi
+     </td>
+     <td>
+      : Ikatan Alumni Fakultas Hukum Universitas Majalengka
+     </td>
+    </tr>
+    <tr>
+     <td>
+      Singkatan
+     </td>
+     <td>
+      : IKA FH UNMA
+     </td>
+    </tr>
+    <tr>
+     <td>
+      Bidang
+     </td>
+     <td>
+      : Organisasi, Kaderisasi dan Keanggotaan
+     </td>
+    </tr>
+    <tr>
+     <td>
+      Keanggotaan
+     </td>
+     <td>
+      : Alumni Fakultas Hukum Universitas Majalengka
+     </td>
+    </tr>
+    <tr>
+     <td>
+      Landasan
+     </td>
+     <td>
+      : Persaudaraan, Integritas, Intelektualitas dan Keadilan
+     </td>
+    </tr>
+    <tr>
+     <td>
+      Komitmen
+     </td>
+     <td>
+      : Mempererat solidaritas alumni, mengembangkan potensi, serta memberikan kontribusi nyata bagi almamater dan masyarakat.
+     </td>
+    </tr>
+   </table>
+  </div>
+  <!-- CERITA ORGANISASI -->
+  <section id="cerita">
+   <div class="section-title">
+    <h2>
+     JEJAK &amp; PERJALANAN ALUMNI
+    </h2>
+    <div class="line">
+    </div>
+    <p>
+     Merajut sejarah, mempererat persaudaraan, membangun masa depan
+    </p>
+   </div>
+   <div class="story reveal">
+    <p>
+     Ikatan Alumni Fakultas Hukum Universitas Majalengka
+            (IKA FH UNMA) hadir sebagai wadah yang menyatukan
+            para alumni dalam satu ikatan kekeluargaan, semangat
+            kebersamaan, dan cita-cita untuk terus memberikan
+            kontribusi bagi almamater serta masyarakat.
+    </p>
+    <br/>
+    <p>
+     Perjalanan setiap alumni memiliki cerita, pengalaman,
+            dan pengabdian yang berbeda. Berbekal ilmu pengetahuan,
+            nilai-nilai hukum, integritas, serta pengalaman di
+            berbagai bidang profesi dan kehidupan sosial, alumni
+            menjadi bagian penting dalam membangun masyarakat
+            yang sadar hukum, berkeadilan, dan berkemajuan.
+    </p>
+    <br/>
+    <p>
+     Lebih dari sekadar wadah berkumpul, IKA FH UNMA
+            merupakan ruang untuk memperkuat solidaritas,
+            membangun jejaring profesional, bertukar gagasan,
+            mengembangkan potensi, serta membuka ruang kolaborasi
+            antargenerasi alumni.
+    </p>
+    <br/>
+    <p>
+     Ke depan, IKA FH UNMA berkomitmen untuk terus tumbuh
+            sebagai organisasi alumni yang aktif, inklusif,
+            progresif, dan bermanfaat. Menjaga hubungan dengan
+            almamater, memperluas pengabdian, serta menghadirkan
+            karya nyata bagi masyarakat, bangsa, dan negara.
+    </p>
+    <br/>
+    <p>
+     <strong>
+      FIAT &bull; JUSTITIA &bull; RUAT &bull; CAELUM
+     </strong>
+     <br/>
+     Satu almamater, satu persaudaraan, satu semangat
+            pengabdian. Bersama alumni, menegakkan nilai keadilan
+            dan membangun masa depan.
+    </p>
+   </div>
+  </section>
+  <!-- STRUKTUR ORGANISASI -->
+  <section id="organisasi">
+   <div class="section-title">
+    <h2>
+     STRUKTUR ORGANISASI
+    </h2>
+    <h3 style="color:#facc15;margin-top:8px">
+     IKA FH UNMA
+    </h3>
+    <p>
+     Ikatan Keluarga Alumni Fakultas Hukum
+            Universitas Majalengka
+    </p>
+    <div class="draft">
+     DRAFT &bull; PERIODE 2026&ndash;2030
+    </div>
+    <div class="line">
+    </div>
+   </div>
+   <!-- PENGURUS INTI -->
+   <h3 class="org-heading">
+    PENGURUS HARIAN
+   </h3>
+   <div class="org-grid reveal">
+    <!-- KETUA -->
+    <div class="org-card">
+     <span class="org-number">
+      01 &bull; KETUA
+     </span>
+     <h3>
+      Ketua Umum
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Moh Bunyamin Khan" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       MOH. BUNYAMIN KHAN, S.H., M.H
+      </div>
+      <div class="member-position">
+       Ketua Umum
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Panji Prasetio" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       PANJI PRASETIO, S.H., M.H
+      </div>
+      <div class="member-position">
+       Wakil Ketua
+      </div>
+     </div>
+    </div>
+    <!-- SEKRETARIS -->
+    <div class="org-card">
+     <span class="org-number">
+      02 &bull; SEKRETARIAT
+     </span>
+     <h3>
+      Sekretaris Umum
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Chaidar Awaludin Anwar" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       CHAIDAR AWALUDIN ANWAR, S.H
+      </div>
+      <div class="member-position">
+       Sekretaris Umum
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Azid Mochamad Hasim" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       AZID MOCHAMAD HASIM, S.H
+      </div>
+      <div class="member-position">
+       Wakil Sekretaris
+      </div>
+     </div>
+    </div>
+    <!-- BENDAHARA -->
+    <div class="org-card">
+     <span class="org-number">
+      03 &bull; KEUANGAN
+     </span>
+     <h3>
+      Bendahara Umum
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Yayah Wariah" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       YAYAH WARIAH, S.H., M.Kn
+      </div>
+      <div class="member-position">
+       Bendahara Umum
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Santy" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       SANTY, S.H
+      </div>
+      <div class="member-position">
+       Wakil Bendahara
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- BIDANG ORGANISASI -->
+   <h3 class="org-heading">
+    BIDANG ORGANISASI DAN KELEMBAGAAN
+   </h3>
+   <div class="org-grid reveal">
+    <!-- BIDANG 1 -->
+    <div class="org-card">
+     <span class="org-number">
+      BIDANG 01
+     </span>
+     <h3>
+      Organisasi, Kaderisasi dan Keanggotaan
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Eka Amin Hidayat" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       EKA AMIN HIDAYAT, S.H
+      </div>
+      <div class="member-position">
+       Koordinator Bidang
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Zulfi Mubarok" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       ZULFI MUBAROQ, S.H
+      </div>
+      <div class="member-position">
+       Wakil Koordinator
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Bara Muhamad" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       BARA MUHAMAD, S.H
+      </div>
+      <div class="member-position">
+       Anggota
+      </div>
+     </div>
+    </div>
+    <!-- BIDANG 2 -->
+    <div class="org-card">
+     <span class="org-number">
+      BIDANG 02
+     </span>
+     <h3>
+      Hukum, Advokasi dan Pengabdian Masyarakat
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Iman Sudirman" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       Dr. IMAN SUDIRMAN, S.H., M.H
+      </div>
+      <div class="member-position">
+       Koordinator Bidang
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Raju Rafsanjani Khan" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       RAJU RAFSANJANI KHAN, S.H., M.H
+      </div>
+      <div class="member-position">
+       Wakil Koordinator
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member-position">
+      ANGGOTA
+     </div>
+     <div class="member-group">
+      <div class="member">
+       <div class="member-photo">
+        <img alt="Tri Fuji Lestari" src="SAMPUL.jpeg"/>
+       </div>
+       <div class="member-name">
+        TRI FUJI LESTARI, S.H
+       </div>
+      </div>
+      <div class="member">
+       <div class="member-photo">
+        <img alt="Aziz Munjili" src="SAMPUL.jpeg"/>
+       </div>
+       <div class="member-name">
+        AZIZ MUNJILI, S.H
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- BIDANG 3 -->
+    <div class="org-card">
+     <span class="org-number">
+      BIDANG 03
+     </span>
+     <h3>
+      Hubungan dan Kerjasama Antar Lembaga
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Dodo Suhada" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       DODO SUHADA, S.H., M.H
+      </div>
+      <div class="member-position">
+       Koordinator Bidang
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Bakti Setiadi" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       BAKTI SETIADI, S.H
+      </div>
+      <div class="member-position">
+       Wakil Koordinator
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member-position">
+      ANGGOTA
+     </div>
+     <div class="member-group">
+      <div class="member">
+       <div class="member-photo">
+        <img alt="Rafi Muhamad Ramadani" src="SAMPUL.jpeg"/>
+       </div>
+       <div class="member-name">
+        RAFI MUHAMAD RAMADANI, S.H
+       </div>
+      </div>
+      <div class="member">
+       <div class="member-photo">
+        <img alt="Fahmi" src="SAMPUL.jpeg"/>
+       </div>
+       <div class="member-name">
+        FAHMI, S.H
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- BIDANG 4 -->
+    <div class="org-card">
+     <span class="org-number">
+      BIDANG 04
+     </span>
+     <h3>
+      Pengembangan Karir dan Tracer Alumni
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Nuryanti Lasmana" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       NURYANTI LASMANA, S.H
+      </div>
+      <div class="member-position">
+       Koordinator Bidang
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Amalia Nur Fadhilah" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       AMALIA NUR FADHILAH, S.H
+      </div>
+      <div class="member-position">
+       Wakil Koordinator
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Muhamad Farhan" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       MUHAMAD FARHAN, S.H
+      </div>
+      <div class="member-position">
+       Anggota
+      </div>
+     </div>
+    </div>
+    <!-- BIDANG 5 -->
+    <div class="org-card">
+     <span class="org-number">
+      BIDANG 05
+     </span>
+     <h3>
+      Sosial dan Kerohanian
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Ria Siti Hauroh" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       RIA SITI HAUROH, S.H
+      </div>
+      <div class="member-position">
+       Koordinator Bidang
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Mohamad Ikna Nugraha" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       MOHAMAD IKNA NUGRAHA, S.H
+      </div>
+      <div class="member-position">
+       Wakil Koordinator
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Eka Zalaludin Al Zaeni" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       EKA ZALALUDIN AL ZAENI, S.H
+      </div>
+      <div class="member-position">
+       Anggota
+      </div>
+     </div>
+    </div>
+    <!-- BIDANG 6 -->
+    <div class="org-card">
+     <span class="org-number">
+      BIDANG 06
+     </span>
+     <h3>
+      Seni dan Olahraga
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Reihan Muhammad Farhan Ashidiq" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       REIHAN MUHAMMAD FARHAN ASHIDIQ, S.H
+      </div>
+      <div class="member-position">
+       Koordinator Bidang
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Zainal Harifin" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       ZAINAL HARIFIN, S.H
+      </div>
+      <div class="member-position">
+       Wakil Koordinator
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member-position">
+      ANGGOTA
+     </div>
+     <div class="member-group">
+      <div class="member">
+       <div class="member-photo">
+        <img alt="Martin" src="SAMPUL.jpeg"/>
+       </div>
+       <div class="member-name">
+        MARTIN, S.H
+       </div>
+      </div>
+      <div class="member">
+       <div class="member-photo">
+        <img alt="Sofyan Santika Wijaya" src="SAMPUL.jpeg"/>
+       </div>
+       <div class="member-name">
+        SOFYAN SANTIKA WIJAYA, S.H
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- BIDANG 7 -->
+    <div class="org-card">
+     <span class="org-number">
+      BIDANG 07
+     </span>
+     <h3>
+      Bidang Tiap Angkatan
+     </h3>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Riky Prasetia" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       RIKY PRASETIA, S.H., M.H
+      </div>
+      <div class="member-position">
+       Koordinator Bidang
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Sony Pratama Wijaya" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       SONY PRATAMA WIJAYA, S.H
+      </div>
+      <div class="member-position">
+       Wakil Koordinator
+      </div>
+     </div>
+     <hr class="member-divider"/>
+     <div class="member">
+      <div class="member-photo">
+       <img alt="Shafa Moudyta" src="SAMPUL.jpeg"/>
+      </div>
+      <div class="member-name">
+       SHAFA MOUDYTA, S.H
+      </div>
+      <div class="member-position">
+       Anggota
+      </div>
+     </div>
+    </div>
+    <div style="
+        text-align:center;
+        padding:30px;
+        margin-top:40px;
+        background:#020617;
+        border:1px solid #334155;
+        border-radius:15px;
+    ">
+     <h2 style="color:#38bdf8">
+      IKA FH UNMA
+     </h2>
+     <p style="color:#cbd5e1;margin-top:10px">
+      Ikatan Keluarga Alumni Fakultas Hukum
+            Universitas Majalengka
+     </p>
+     <p style="color:#facc15;margin-top:8px">
+      PERIODE 2026&ndash;2030
+     </p>
+     <p style="font-size:11px;color:#94a3b8;margin-top:12px">
+      DRAFT STRUKTUR ORGANISASI
+     </p>
+    </div>
+   </div>
+  </section>
+  <!-- GALERI -->
+  <section id="galeri">
+   <div class="section-title">
+    <h2>
+     GALERI KEGIATAN
+    </h2>
+    <div class="line">
+    </div>
+    <p>
+     Dokumentasi kegiatan, pendidikan dan organisasi
+    </p>
+   </div>
+   <div class="gallery reveal">
+    <div class="gallery-item">
+     <img alt="Kegiatan 1" onclick="openImage(this.src)" src="galeri (3).jpeg"/>
+     <div class="gallery-caption">
+      Dokumentasi Kegiatan 1
+     </div>
+    </div>
+    <div class="gallery-item">
+     <img alt="Kegiatan 2" onclick="openImage(this.src)" src="galeri (1).jpeg"/>
+     <div class="gallery-caption">
+      Dokumentasi Kegiatan 2
+     </div>
+    </div>
+    <div class="gallery-item">
+     <img alt="Kegiatan 3" onclick="openImage(this.src)" src="galeri (2).jpeg"/>
+     <div class="gallery-caption">
+      Dokumentasi Kegiatan 3
+     </div>
+    </div>
+  
+   </div>
+  </section>
+  <!-- MODAL FOTO -->
+  <div class="modal" id="imageModal" onclick="closeImage()">
+   <span class="modal-close">
+    &times;
+   </span>
+   <img alt="Foto diperbesar" id="modalImage" src=""/>
+  </div>
+  <!-- MUSIK -->
+  <audio id="backgroundMusic" loop="" preload="none">
+   <source src="MUSIK.mp3" type="audio/mpeg"/>
+  </audio>
+  <button class="music-btn" id="musicButton" onclick="toggleMusic()">
+   &sung; PUTAR MUSIK
+  </button>
+  <!-- FOOTER -->
+  <footer id="kontak">
+   <h2>
+    IKA FH UNMA
+   </h2>
+   <p>
+    IKATAN ALUMNI FAKULTAS HUKUM
+    <br/>
+    UNIVERSITAS MAJALENGKA
+   </p>
+   <p>
+    Persaudaraan &bull; Intelektualitas &bull; Keadilan &bull; Pengabdian
+   </p>
+   <div class="footer-contact">
+    <h3>
+     HUBUNGI KAMI
+    </h3>
+    <p>
+     <a href="https://wa.me/12525109337" rel="noopener" target="_blank">
+      <i class="fab fa-whatsapp">
+      </i>
+      Hubungi Kami Melalui WhatsApp
+      <i class="fas fa-arrow-up-right-from-square">
+      </i>
+     </a>
+    </p>
+    <p>
+     <a href="mailto:emailorganisasi@domain.com">
+      <i class="fas fa-envelope">
+      </i>
+      Kirim Email Organisasi
+     </a>
+    </p>
+   </div>
+    
+  <script>
+   /* SLIDER OTOMATIS */
+
+const slides = document.querySelectorAll(".slide");
+let slideIndex = 0;
+
+setInterval(() => {
+
+    slides[slideIndex].classList.remove("active");
+
+    slideIndex = (slideIndex + 1) % slides.length;
+
+    slides[slideIndex].classList.add("active");
+
+}, 5000);
+
+
+/* MUSIK ON OFF */
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+let isPlaying = false;
+
+async function toggleMusic(){
+
+    if(!isPlaying){
+
+        try{
+
+            await music.play();
+
+            isPlaying = true;
+            musicButton.innerHTML = "♫ MUSIK ON";
+
+        }catch(error){
+
+            musicButton.innerHTML = "GAGAL MEMUTAR MUSIK";
+
+        }
+
+    }else{
+
+        music.pause();
+
+        isPlaying = false;
+        musicButton.innerHTML = "♪ PUTAR MUSIK";
+
+    }
+
+}
+
+
+/* GALERI FOTO */
+
+function openImage(src){
+
+    document.getElementById("modalImage").src = src;
+
+    document.getElementById("imageModal").classList.add("show");
+
+}
+
+function closeImage(){
+
+    document.getElementById("imageModal").classList.remove("show");
+
+}
+
+
+/* ANIMASI SCROLL */
+
+const observer = new IntersectionObserver((entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("visible");
+
+        }
+
+    });
+
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+
+    observer.observe(element);
+
+});
+
+
+/* TUTUP MODAL DENGAN ESCAPE */
+
+document.addEventListener("keydown",(event)=>{
+
+    if(event.key === "Escape"){
+
+        closeImage();
+
+    }
+
+});
+  </script>
+ </body>
+</html>
